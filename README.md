@@ -13,6 +13,7 @@ A WebGL2 3D Earth wallpaper whose day and night follow the real time.
 
 ## Features
 - Real-time sunlight: day, night, twilight glow and city lights
+- Sun position computed on the device with the [U.S. Naval Observatory approximate formula](https://aa.usno.navy.mil/faq/sun_approx), so seasons follow the device clock
 - Axial tilt shown relative to Earth's orbital plane
 - Live clouds, updated by the source every 3 hours, with a local fallback
 - Thin atmospheric haze and ocean sun glint
@@ -26,13 +27,15 @@ A WebGL2 3D Earth wallpaper whose day and night follow the real time.
 | --- | --- |
 | `?lat=-7&lon=110.4` | Set the location manually (no GPS permission needed) |
 | `?mode=orbit` | Close-up orbit view (no location dot) |
+| `?mode=iss` | View from ISS orbit altitude (no location dot) |
+| `?awan=nasa` | Asia-Pacific clouds from Himawari infrared (NASA GIBS), refreshed every 30 minutes |
 | `?time=2026-12-24T23:00:00Z` | Preview a specific time |
 | `?res=4k` / `?res=8k` | Force texture resolution |
 
 Combine parameters with `&`, for example `?lat=-7&lon=110.4&res=4k`.
 
 ## Offline use
-Open the site once with internet and leave it open until the textures finish downloading. After that it opens without WiFi or mobile data, using the last downloaded clouds. When the connection returns, clouds update in place without a reload.
+Open the site once with internet and leave it open until the textures finish downloading. After that it opens without WiFi or mobile data, using the last downloaded clouds. Day and night keep moving because they are computed from the device clock. When the connection returns, clouds update in place without a reload.
 
 - Changes to `index.html` appear on the second opening after they are published.
 - After replacing a texture image, change `bumi-shell-v1` in `sw.js` to `v2`.
@@ -55,4 +58,5 @@ Your position is rounded to one decimal place (about 11 km) and stored only in y
 - Night: NASA Black Marble 2016
 - NASA files obtained from [vvanhee/earth-wallpaper](https://github.com/vvanhee/earth-wallpaper)
 - Live clouds: [matteason/live-cloud-maps](https://github.com/matteason/live-cloud-maps). Contains modified EUMETSAT data
+- Optional Himawari clouds: [NASA GIBS](https://gibs.earthdata.nasa.gov)
 - Water map and fallback clouds: [three.js](https://github.com/mrdoob/three.js) examples
